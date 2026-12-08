@@ -1,0 +1,8 @@
+pandas>=2.0
+requests>=2.31
+numpy>=1.26
+statsmodels>=0.14
+pyproj>=3.6
+scikit-learn>=1.4
+matplotlib>=3.8
+pytest>=8.0

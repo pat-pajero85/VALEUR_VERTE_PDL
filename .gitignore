@@ -1,0 +1,7 @@
+data/
+.env
+mon_env/
+__pycache__/
+*.pbix.bak
+.superpowers/
+.pytest_cache/
