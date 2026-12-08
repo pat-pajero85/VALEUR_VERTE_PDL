@@ -5,3 +5,4 @@ __pycache__/
 *.pbix.bak
 .superpowers/
 .pytest_cache/
+docs/superpowers/
