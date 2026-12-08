@@ -1,0 +1,211 @@
+{
+ "indicateurs": {
+  "ventes_etudiees": 246453,
+  "ventes_rapprochees": 75756,
+  "taux_rapprochement_pct": 30.7,
+  "dpe_valides": 831312,
+  "part_fg_region_pct": 8.2,
+  "correlation_naive": {
+   "pearson": -0.475,
+   "pente_pct_par_point": -2.7,
+   "n_communes": 1134
+  },
+  "valeur_verte_maison_A_pct": 13.4,
+  "valeur_verte_maison_B_pct": 8.9,
+  "valeur_verte_maison_C_pct": 4.6,
+  "valeur_verte_maison_D_pct": 0.0,
+  "valeur_verte_maison_E_pct": -7.5,
+  "valeur_verte_maison_F_pct": -14.8,
+  "valeur_verte_maison_G_pct": -19.5,
+  "valeur_verte_appartement_B_pct": 4.8,
+  "valeur_verte_appartement_C_pct": 2.7,
+  "valeur_verte_appartement_D_pct": 0.0,
+  "valeur_verte_appartement_E_pct": -4.6,
+  "valeur_verte_appartement_F_pct": -9.7,
+  "valeur_verte_appartement_G_pct": -11.0
+ },
+ "rapprochement": [
+  {
+   "code_departement": "44",
+   "ventes": 92880,
+   "adresse": 23814,
+   "proximite": 4288,
+   "ambigues": 18417,
+   "sans_dpe": 46361,
+   "taux_pct": 30.3
+  },
+  {
+   "code_departement": "49",
+   "ventes": 45472,
+   "adresse": 10303,
+   "proximite": 3064,
+   "ambigues": 6783,
+   "sans_dpe": 25322,
+   "taux_pct": 29.4
+  },
+  {
+   "code_departement": "53",
+   "ventes": 19607,
+   "adresse": 5139,
+   "proximite": 967,
+   "ambigues": 1328,
+   "sans_dpe": 12173,
+   "taux_pct": 31.1
+  },
+  {
+   "code_departement": "72",
+   "ventes": 35433,
+   "adresse": 8771,
+   "proximite": 1672,
+   "ambigues": 4257,
+   "sans_dpe": 20733,
+   "taux_pct": 29.5
+  },
+  {
+   "code_departement": "85",
+   "ventes": 53061,
+   "adresse": 15174,
+   "proximite": 2564,
+   "ambigues": 4738,
+   "sans_dpe": 30585,
+   "taux_pct": 33.4
+  },
+  {
+   "code_departement": "Total",
+   "ventes": 246453,
+   "adresse": 63201,
+   "proximite": 12555,
+   "ambigues": 35523,
+   "sans_dpe": 135174,
+   "taux_pct": 30.7
+  }
+ ],
+ "valeur_verte": [
+  {
+   "type_bien": "Maison",
+   "etiquette": "A",
+   "effet_pct": 13.4,
+   "ic_bas_pct": 11.7,
+   "ic_haut_pct": 15.2,
+   "n": 2853,
+   "affiche": true
+  },
+  {
+   "type_bien": "Maison",
+   "etiquette": "B",
+   "effet_pct": 8.9,
+   "ic_bas_pct": 7.6,
+   "ic_haut_pct": 10.3,
+   "n": 2994,
+   "affiche": true
+  },
+  {
+   "type_bien": "Maison",
+   "etiquette": "C",
+   "effet_pct": 4.6,
+   "ic_bas_pct": 3.8,
+   "ic_haut_pct": 5.4,
+   "n": 16453,
+   "affiche": true
+  },
+  {
+   "type_bien": "Maison",
+   "etiquette": "D",
+   "effet_pct": 0.0,
+   "ic_bas_pct": 0.0,
+   "ic_haut_pct": 0.0,
+   "n": 20155,
+   "affiche": true
+  },
+  {
+   "type_bien": "Maison",
+   "etiquette": "E",
+   "effet_pct": -7.5,
+   "ic_bas_pct": -8.3,
+   "ic_haut_pct": -6.6,
+   "n": 10852,
+   "affiche": true
+  },
+  {
+   "type_bien": "Maison",
+   "etiquette": "F",
+   "effet_pct": -14.8,
+   "ic_bas_pct": -15.9,
+   "ic_haut_pct": -13.8,
+   "n": 5045,
+   "affiche": true
+  },
+  {
+   "type_bien": "Maison",
+   "etiquette": "G",
+   "effet_pct": -19.5,
+   "ic_bas_pct": -21.1,
+   "ic_haut_pct": -17.8,
+   "n": 2343,
+   "affiche": true
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "A",
+   "effet_pct": NaN,
+   "ic_bas_pct": NaN,
+   "ic_haut_pct": NaN,
+   "n": 49,
+   "affiche": false
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "B",
+   "effet_pct": 4.8,
+   "ic_bas_pct": 0.7,
+   "ic_haut_pct": 9.1,
+   "n": 427,
+   "affiche": true
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "C",
+   "effet_pct": 2.7,
+   "ic_bas_pct": 1.2,
+   "ic_haut_pct": 4.2,
+   "n": 6089,
+   "affiche": true
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "D",
+   "effet_pct": 0.0,
+   "ic_bas_pct": 0.0,
+   "ic_haut_pct": 0.0,
+   "n": 5285,
+   "affiche": true
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "E",
+   "effet_pct": -4.6,
+   "ic_bas_pct": -5.8,
+   "ic_haut_pct": -3.3,
+   "n": 2308,
+   "affiche": true
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "F",
+   "effet_pct": -9.7,
+   "ic_bas_pct": -11.9,
+   "ic_haut_pct": -7.3,
+   "n": 610,
+   "affiche": true
+  },
+  {
+   "type_bien": "Appartement",
+   "etiquette": "G",
+   "effet_pct": -11.0,
+   "ic_bas_pct": -14.5,
+   "ic_haut_pct": -7.4,
+   "n": 293,
+   "affiche": true
+  }
+ ]
+}

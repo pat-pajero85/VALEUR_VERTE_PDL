@@ -1,0 +1,15 @@
+﻿type_bien;etiquette;effet_pct;ic_bas_pct;ic_haut_pct;n;affiche
+Maison;A;13,4;11,7;15,2;2853;True
+Maison;B;8,9;7,6;10,3;2994;True
+Maison;C;4,6;3,8;5,4;16453;True
+Maison;D;0,0;0,0;0,0;20155;True
+Maison;E;-7,5;-8,3;-6,6;10852;True
+Maison;F;-14,8;-15,9;-13,8;5045;True
+Maison;G;-19,5;-21,1;-17,8;2343;True
+Appartement;A;;;;49;False
+Appartement;B;4,8;0,7;9,1;427;True
+Appartement;C;2,7;1,2;4,2;6089;True
+Appartement;D;0,0;0,0;0,0;5285;True
+Appartement;E;-4,6;-5,8;-3,3;2308;True
+Appartement;F;-9,7;-11,9;-7,3;610;True
+Appartement;G;-11,0;-14,5;-7,4;293;True

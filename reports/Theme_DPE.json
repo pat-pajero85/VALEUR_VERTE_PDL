@@ -1,0 +1,19 @@
+{
+  "name": "Thème DPE",
+  "dataColors": ["#009C6D", "#52B153", "#A5CC74", "#F4E70F", "#F0B40F", "#EB8235", "#D7221F", "#5A6B7B", "#9AA5B1", "#2F3B45"],
+  "good": "#009C6D",
+  "neutral": "#F4E70F",
+  "bad": "#D7221F",
+  "maximum": "#009C6D",
+  "center": "#FFFFFF",
+  "minimum": "#D7221F",
+  "background": "#FFFFFF",
+  "foreground": "#2F3B45",
+  "tableAccent": "#009C6D",
+  "textClasses": {
+    "title": {"fontFace": "Georgia", "fontSize": 14, "color": "#2F3B45"},
+    "header": {"fontFace": "Georgia", "fontSize": 12, "color": "#2F3B45"},
+    "label": {"fontFace": "Georgia", "fontSize": 10, "color": "#5A6B7B"},
+    "callout": {"fontFace": "Georgia", "fontSize": 24, "color": "#2F3B45"}
+  }
+}
