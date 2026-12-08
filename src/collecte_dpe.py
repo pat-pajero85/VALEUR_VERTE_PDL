@@ -18,8 +18,15 @@ from src import config
 URL_DPE = "https://data.ademe.fr/data-fair/api/v1/datasets/dpe03existant/lines"
 # À confirmer à la tâche 10 avec l'aperçu (dictionnaire de données ADEME)
 CHAMP_DEPARTEMENT = "code_departement_ban"
-# Vide = tous les champs. Fixé à la tâche 10 après l'aperçu.
-CHAMPS_DPE: list[str] = []
+# Champs utiles (vérifiés sur l'aperçu du 08/12/2026, 208 champs disponibles)
+CHAMPS_DPE: list[str] = [
+    "numero_dpe", "date_etablissement_dpe", "etiquette_dpe", "etiquette_ges",
+    "type_batiment", "surface_habitable_logement", "periode_construction",
+    "code_insee_ban", "code_departement_ban", "nom_commune_ban",
+    "numero_voie_ban", "nom_rue_ban", "identifiant_ban", "score_ban",
+    "coordonnee_cartographique_x_ban", "coordonnee_cartographique_y_ban",
+    "numero_dpe_remplace",
+]
 TAILLE_PAGE = 10000
 ESSAIS = 3
 
@@ -81,6 +88,8 @@ def main():
     p.add_argument("--apercu", action="store_true")
     a = p.parse_args()
     if a.apercu:
+        global CHAMPS_DPE
+        CHAMPS_DPE = []  # l'aperçu liste tous les champs
         df = telecharger_dpe(a.dep or "53", limite=100)
         sortie = config.DATA / "exploration" / "dpe_champs.json"
         sortie.parent.mkdir(parents=True, exist_ok=True)
