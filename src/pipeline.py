@@ -16,7 +16,7 @@ from src import config  # noqa: E402
 from src.agregats import correlation_naive, par_commune, par_epci  # noqa: E402
 from src.modele import estimer_valeur_verte  # noqa: E402
 from src.nettoyage_dpe import CORRESPONDANCE_DPE, dpe_valides_a, normaliser_dpe  # noqa: E402
-from src.rapprochement import bilan_selection, rapprocher  # noqa: E402
+from src.rapprochement import bilan_selection, l93_vers_wgs84, rapprocher  # noqa: E402
 
 N_MIN_MODELE = 500      # ventes rapprochées minimum pour estimer un modèle
 TYPES = ("Maison", "Appartement")
@@ -80,6 +80,17 @@ def _graphiques(vv, communes, deps, sortie):
     plt.close(fig)
 
 
+def _a_plat(indicateurs: dict) -> list[dict]:
+    """Indicateurs en format long (un dict imbriqué devient plusieurs lignes)."""
+    lignes = []
+    for k, v in indicateurs.items():
+        if isinstance(v, dict):
+            lignes += [{"indicateur": f"{k}_{k2}", "valeur": v2} for k2, v2 in v.items()]
+        elif v is not None:
+            lignes.append({"indicateur": k, "valeur": v})
+    return lignes
+
+
 def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
              correspondance: dict | None = None, table_epci: Path | None = None) -> dict:
     correspondance = CORRESPONDANCE_DPE if correspondance is None else correspondance
@@ -109,6 +120,15 @@ def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
     bilan = bilan_selection(ventes, app)
 
     communes = par_commune(ventes, dpe)
+    # Centre de chaque commune = médiane des points DPE (pour la carte Power BI)
+    lat, lon = l93_vers_wgs84(dpe.x_l93.to_numpy(), dpe.y_l93.to_numpy())
+    centres = (dpe.assign(lat_commune=lat, lon_commune=lon)
+                  .groupby("code_commune")[["lat_commune", "lon_commune"]].median()
+                  .round(4).reset_index())
+    communes = communes.merge(centres, on="code_commune", how="left")
+    communes["lieu"] = (communes.nom_commune.fillna("") + ", "
+                        + communes.departement.map(config.NOMS_DEPARTEMENTS).fillna("")
+                        + ", France")
     epci = (par_epci(communes, pd.read_csv(table_epci, dtype=str, sep=None, engine="python"))
             if table_epci and Path(table_epci).exists()
             else pd.DataFrame(columns=["code_epci", "nom_epci", "n_dpe", "n_ventes",
@@ -152,9 +172,7 @@ def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
     exports = {"valeur_verte": vv, "valeur_verte_departement": vv_dep,
                "rapprochement": rap, "bilan_selection": bilan,
                "communes": communes_pub, "epci": epci_pub, "departements": deps,
-               "indicateurs": pd.DataFrame(
-                   [{"indicateur": k, "valeur": v} for k, v in indicateurs.items()
-                    if not isinstance(v, dict)])}
+               "indicateurs": pd.DataFrame(_a_plat(indicateurs))}
     for nom, df in exports.items():
         _csv(df, pbi / f"{nom}.csv")
     (sortie / "resultats.json").write_text(

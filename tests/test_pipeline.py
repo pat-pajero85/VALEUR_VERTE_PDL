@@ -62,3 +62,18 @@ def test_modeles_et_graphiques_volume(tmp_path):
     deps = pd.DataFrame({"nom_departement": ["Mayenne"], "part_fg_pct": [18.0]})
     pipeline._graphiques(vv, communes, deps, tmp_path)
     assert (tmp_path / "valeur_verte.png").stat().st_size > 10_000
+
+
+def test_communes_coordonnees(sortie):
+    c = _lire(sortie, "communes").set_index("code_commune")
+    assert 48.0 < c.loc["53130", "lat_commune"] < 48.2
+    assert -0.9 < c.loc["53130", "lon_commune"] < -0.6
+    assert c.loc["53130", "lieu"] == "Laval, Mayenne, France"
+
+
+def test_indicateurs_a_plat(tmp_path):
+    from tests.test_modele import _synthetique  # noqa: F401  (import vérifie le module)
+    lignes = pipeline._a_plat({"a": 1, "correlation_naive": {"pearson": -0.4, "n": 3},
+                               "vide": None})
+    assert {"indicateur": "correlation_naive_pearson", "valeur": -0.4} in lignes
+    assert all(l["indicateur"] != "vide" for l in lignes)
