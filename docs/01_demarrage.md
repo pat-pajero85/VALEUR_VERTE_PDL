@@ -5,8 +5,8 @@ Commandes à lancer dans **Git Bash**, depuis le dossier du projet.
 ## 1. Récupérer le projet et installer l'environnement
 
 ```bash
-git clone https://github.com/pat-pajero85/valeur-verte-pdl.git
-cd valeur-verte-pdl
+git clone https://github.com/pat-pajero85/VALEUR_VERTE_PDL.git
+cd VALEUR_VERTE_PDL
 python -m venv mon_env
 source mon_env/Scripts/activate
 pip install -r requirements.txt
