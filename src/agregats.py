@@ -1,0 +1,52 @@
+"""Agrégats par commune et EPCI : approche naïve et carte des passoires."""
+import numpy as np
+import pandas as pd
+
+from src import config
+
+
+def par_commune(ventes: pd.DataFrame, dpe: pd.DataFrame) -> pd.DataFrame:
+    v = (ventes.groupby("code_commune")
+               .agg(nom_commune=("nom_commune", "first"),
+                    prix_m2_median=("prix_m2", "median"),
+                    n_ventes=("id_mutation", "size")))
+    d = (dpe.assign(fg=dpe.etiquette.isin(["F", "G"]), g=dpe.etiquette.eq("G"))
+            .groupby("code_commune")
+            .agg(n_dpe=("numero_dpe", "size"), n_fg=("fg", "sum"), n_g=("g", "sum")))
+    c = v.join(d, how="outer").reset_index()
+    for col in ("n_ventes", "n_dpe", "n_fg", "n_g"):
+        c[col] = c[col].fillna(0).astype(int)
+    c["departement"] = c.code_commune.str[:2]
+    with np.errstate(divide="ignore", invalid="ignore"):
+        c["part_fg_pct"] = (100 * c.n_fg / c.n_dpe.replace(0, np.nan)).round(1)
+        c["part_g_pct"] = (100 * c.n_g / c.n_dpe.replace(0, np.nan)).round(1)
+    c["affiche"] = c.n_dpe >= config.N_MIN_DPE_COMMUNE
+    return c[["code_commune", "nom_commune", "departement", "prix_m2_median",
+              "n_ventes", "n_dpe", "n_fg", "n_g", "part_fg_pct", "part_g_pct",
+              "affiche"]]
+
+
+def correlation_naive(communes: pd.DataFrame) -> dict | None:
+    """Corrélation entre communes : part de F-G contre prix médian au m²."""
+    c = communes[communes.affiche & (communes.n_ventes >= config.N_MIN_VENTES_COMMUNE)]
+    c = c.dropna(subset=["prix_m2_median", "part_fg_pct"])
+    if len(c) < 2:
+        return None
+    r = float(np.corrcoef(c.part_fg_pct, c.prix_m2_median)[0, 1])
+    pente = float(np.polyfit(c.part_fg_pct, np.log(c.prix_m2_median), 1)[0])
+    return {"pearson": round(r, 3),
+            "pente_pct_par_point": round(100 * np.expm1(pente), 2),
+            "n_communes": int(len(c))}
+
+
+def par_epci(communes: pd.DataFrame, table_epci: pd.DataFrame) -> pd.DataFrame:
+    """Parts de passoires par EPCI (table commune -> EPCI de l'INSEE)."""
+    e = (communes.merge(table_epci, on="code_commune", how="inner")
+                 .groupby(["code_epci", "nom_epci"])
+                 .agg(n_dpe=("n_dpe", "sum"), n_fg=("n_fg", "sum"),
+                      n_g=("n_g", "sum"), n_ventes=("n_ventes", "sum"))
+                 .reset_index())
+    e["part_fg_pct"] = (100 * e.n_fg / e.n_dpe.replace(0, np.nan)).round(1)
+    e["part_g_pct"] = (100 * e.n_g / e.n_dpe.replace(0, np.nan)).round(1)
+    e["affiche"] = e.n_dpe >= config.N_MIN_DPE_COMMUNE
+    return e

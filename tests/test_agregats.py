@@ -1,0 +1,50 @@
+import math
+
+import pandas as pd
+
+from src.agregats import correlation_naive, par_commune, par_epci
+from src.collecte_dvf import filtrer_ventes
+from src.nettoyage_dpe import dpe_valides_a, normaliser_dpe
+
+
+def _communes(dvf, dpe):
+    return par_commune(filtrer_ventes(dvf), dpe_valides_a(normaliser_dpe(dpe, {})))
+
+
+def test_parts(dvf, dpe):
+    c = _communes(dvf, dpe).set_index("code_commune")
+    assert c.loc["53130", "n_dpe"] == 5
+    assert c.loc["53130", "part_fg_pct"] == 40.0
+    assert c.loc["53130", "part_g_pct"] == 0.0
+    assert c.loc["44109", "part_fg_pct"] == 0.0
+    assert c.loc["53130", "nom_commune"] == "Laval"
+    assert c.loc["53130", "departement"] == "53"
+
+
+def test_seuil_affichage(dvf, dpe):
+    c = _communes(dvf, dpe)
+    assert not c.affiche.any()                     # 5 et 3 DPE < 30
+
+
+def _fausses(n, affiche=True):
+    return pd.DataFrame({"code_commune": [str(i) for i in range(n)],
+                         "prix_m2_median": [2000 + 100 * i for i in range(n)],
+                         "part_fg_pct": [10 + 5 * i for i in range(n)],
+                         "n_ventes": [50] * n, "affiche": [affiche] * n})
+
+
+def test_correlation():
+    r = correlation_naive(_fausses(2))
+    assert r["n_communes"] == 2 and math.isclose(r["pearson"], 1.0)
+    assert r["pente_pct_par_point"] > 0
+    assert correlation_naive(_fausses(1)) is None
+    assert correlation_naive(_fausses(5, affiche=False)) is None
+
+
+def test_epci(dvf, dpe):
+    c = _communes(dvf, dpe)
+    t = pd.DataFrame({"code_commune": ["53130", "44109"],
+                      "code_epci": ["E1", "E2"], "nom_epci": ["Laval Agglo", "Nantes Métropole"]})
+    e = par_epci(c, t).set_index("code_epci")
+    assert e.loc["E1", "n_dpe"] == 5 and e.loc["E1", "part_fg_pct"] == 40.0
+    assert e.loc["E2", "nom_epci"] == "Nantes Métropole"
