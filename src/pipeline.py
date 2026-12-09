@@ -156,6 +156,11 @@ def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
     for t in (vv, vv_dep):
         t.loc[~t.affiche.astype(bool), ["effet_pct", "ic_bas_pct", "ic_haut_pct"]] = np.nan
 
+    noms = {**config.NOMS_DEPARTEMENTS, "Total": "Pays de la Loire"}
+    for t in (rap, bilan, vv_dep):
+        if "code_departement" in t.columns:
+            t["nom_departement"] = t.code_departement.astype(str).map(noms)
+
     tot = rap.iloc[-1]
     indicateurs = {
         "ventes_etudiees": int(tot.ventes),

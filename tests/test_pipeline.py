@@ -77,3 +77,11 @@ def test_indicateurs_a_plat(tmp_path):
                                "vide": None})
     assert {"indicateur": "correlation_naive_pearson", "valeur": -0.4} in lignes
     assert all(l["indicateur"] != "vide" for l in lignes)
+
+
+def test_noms_departements(sortie):
+    for nom in ("valeur_verte_departement", "bilan_selection", "rapprochement"):
+        d = _lire(sortie, nom)
+        assert "nom_departement" in d.columns, nom
+    r = _lire(sortie, "rapprochement").set_index("code_departement")
+    assert r.loc["Total", "nom_departement"] == "Pays de la Loire"

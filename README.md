@@ -87,7 +87,7 @@ trimestre de vente égaux (intervalle de confiance à 95 %) :
 ```bash
 python -m venv mon_env && source mon_env/Scripts/activate   # Windows / Git Bash
 pip install -r requirements.txt
-python -m pytest -q                 # 43 tests sur données fictives
+python -m pytest -q                 # 44 tests sur données fictives
 python -m src.collecte_dvf          # ~2 min
 python -m src.collecte_dpe          # ~15 min
 python -m src.pipeline              # rapprochement, modèle, exports
@@ -95,13 +95,13 @@ python -m src.pipeline              # rapprochement, modèle, exports
 
 Détails : [docs/01_demarrage.md](docs/01_demarrage.md) · tableau de bord :
 [docs/02_guide_power_bi.md](docs/02_guide_power_bi.md) · fichier `reports/VALEUR_VERTE.pbix`
-(thème `reports/Theme_DPE.json`).
+(thème `reports/Theme_DPE_pro.json`, fond `reports/fond_page.png`).
 
 ## Structure
 
 ```
 src/        collecte, nettoyage, rapprochement, modèle, agrégats, pipeline
-tests/      43 tests pytest sur données fictives (cas pièges du rapprochement)
+tests/      44 tests pytest sur données fictives (cas pièges du rapprochement)
 reports/    résultats agrégés : CSV Power BI, graphiques, tableau de bord, captures
 docs/       guides de démarrage et Power BI
 ```

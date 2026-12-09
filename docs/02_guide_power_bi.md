@@ -1,7 +1,7 @@
 # Guide Power BI — tableau de bord « Valeur verte »
 
 Fichiers : `reports/powerbi/*.csv` (séparateur `;`, décimale `,`, UTF-8).
-Thème : Affichage > Thèmes > **Georgia** (comme l'observatoire).
+Thème : Affichage > Thèmes > Parcourir > `reports/Theme_DPE_pro.json` ; fond de page : `reports/fond_page.png` (Arrière-plan du canevas, Ajuster).
 Fichier final : `reports/VALEUR_VERTE.pbix`.
 
 ## 0. Charger les données
