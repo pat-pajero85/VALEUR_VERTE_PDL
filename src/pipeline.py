@@ -13,7 +13,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from src import config  # noqa: E402
-from src.agregats import correlation_naive, par_commune, par_epci  # noqa: E402
+from src.agregats import correlation_naive, par_commune, par_epci, prix_par_etiquette  # noqa: E402
 from src.modele import estimer_valeur_verte  # noqa: E402
 from src.nettoyage_dpe import CORRESPONDANCE_DPE, dpe_valides_a, normaliser_dpe  # noqa: E402
 from src.rapprochement import bilan_selection, l93_vers_wgs84, rapprocher  # noqa: E402
@@ -118,6 +118,7 @@ def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
     vv = _modeles(jeu)
     vv_dep = _modeles(jeu, par="code_departement")
     bilan = bilan_selection(ventes, app)
+    prix = prix_par_etiquette(jeu)
 
     communes = par_commune(ventes, dpe)
     # Centre de chaque commune = médiane des points DPE (pour la carte Power BI)
@@ -157,7 +158,7 @@ def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
         t.loc[~t.affiche.astype(bool), ["effet_pct", "ic_bas_pct", "ic_haut_pct"]] = np.nan
 
     noms = {**config.NOMS_DEPARTEMENTS, "Total": "Pays de la Loire"}
-    for t in (rap, bilan, vv_dep):
+    for t in (rap, bilan, vv_dep, prix):
         if "code_departement" in t.columns:
             t["nom_departement"] = t.code_departement.astype(str).map(noms)
 
@@ -176,7 +177,7 @@ def executer(base: Path = config.BASE, sortie: Path = config.REPORTS,
     pbi = sortie / "powerbi"
     exports = {"valeur_verte": vv, "valeur_verte_departement": vv_dep,
                "rapprochement": rap, "bilan_selection": bilan,
-               "communes": communes_pub, "epci": epci_pub, "departements": deps,
+               "prix_etiquette": prix, "communes": communes_pub, "epci": epci_pub, "departements": deps,
                "indicateurs": pd.DataFrame(_a_plat(indicateurs))}
     for nom, df in exports.items():
         _csv(df, pbi / f"{nom}.csv")

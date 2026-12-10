@@ -6,7 +6,7 @@ import pytest
 from src import pipeline
 from src.collecte_dvf import filtrer_ventes
 
-ATTENDUS = ["valeur_verte", "valeur_verte_departement", "rapprochement",
+ATTENDUS = ["prix_etiquette", "valeur_verte", "valeur_verte_departement", "rapprochement",
             "bilan_selection", "communes", "epci", "indicateurs", "departements"]
 INTERDITES = {"id_mutation", "adresse_nom_voie", "valeur_fonciere", "numero_dpe",
               "adresse_numero", "cle_adresse", "latitude", "longitude", "id_parcelle"}
@@ -85,3 +85,10 @@ def test_noms_departements(sortie):
         assert "nom_departement" in d.columns, nom
     r = _lire(sortie, "rapprochement").set_index("code_departement")
     assert r.loc["Total", "nom_departement"] == "Pays de la Loire"
+
+
+
+def test_prix_etiquette_exporte(sortie):
+    p = _lire(sortie, "prix_etiquette")
+    assert {"code_departement", "nom_departement", "type_bien", "etiquette", "prix_m2_median", "n", "affiche"} <= set(p.columns)
+    assert "Total" in set(p.code_departement.astype(str))

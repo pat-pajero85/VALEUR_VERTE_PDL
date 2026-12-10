@@ -2,7 +2,7 @@ import math
 
 import pandas as pd
 
-from src.agregats import correlation_naive, par_commune, par_epci
+from src.agregats import correlation_naive, par_commune, par_epci, prix_par_etiquette
 from src.collecte_dvf import filtrer_ventes
 from src.nettoyage_dpe import dpe_valides_a, normaliser_dpe
 
@@ -48,3 +48,21 @@ def test_epci(dvf, dpe):
     e = par_epci(c, t).set_index("code_epci")
     assert e.loc["E1", "n_dpe"] == 5 and e.loc["E1", "part_fg_pct"] == 40.0
     assert e.loc["E2", "nom_epci"] == "Nantes Métropole"
+
+
+
+def test_prix_par_etiquette():
+    jeu = pd.DataFrame({
+        "code_departement": ["53"] * 150 + ["44"] * 150,
+        "type_local": ["Maison"] * 300,
+        "etiquette": ["A"] * 120 + ["G"] * 30 + ["A"] * 150,
+        "prix_m2": [2000.0] * 60 + [2200.0] * 60 + [900.0] * 30 + [3000.0] * 150,
+    })
+    p = prix_par_etiquette(jeu)
+    assert list(p.columns) == ["code_departement", "type_bien", "etiquette", "prix_m2_median", "n", "affiche"]
+    region = p[(p.code_departement == "Total") & (p.etiquette == "A")].iloc[0]
+    assert region.n == 270 and region.prix_m2_median == 3000.0
+    a53 = p[(p.code_departement == "53") & (p.etiquette == "A")].iloc[0]
+    assert a53.prix_m2_median == 2100.0 and a53.affiche
+    g53 = p[(p.code_departement == "53") & (p.etiquette == "G")].iloc[0]
+    assert not g53.affiche and math.isnan(g53.prix_m2_median)     # moins de 100 ventes : masqué

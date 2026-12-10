@@ -1,0 +1,85 @@
+﻿code_departement;type_bien;etiquette;prix_m2_median;n;affiche;nom_departement
+44;Appartement;A;;29;False;Loire-Atlantique
+44;Appartement;B;3649,0;300;True;Loire-Atlantique
+44;Appartement;C;3714,0;3819;True;Loire-Atlantique
+44;Appartement;D;3550,0;2917;True;Loire-Atlantique
+44;Appartement;E;3455,0;1240;True;Loire-Atlantique
+44;Appartement;F;3333,0;341;True;Loire-Atlantique
+44;Appartement;G;3783,0;186;True;Loire-Atlantique
+44;Maison;A;3231,0;1162;True;Loire-Atlantique
+44;Maison;B;3043,0;1005;True;Loire-Atlantique
+44;Maison;C;3154,0;5922;True;Loire-Atlantique
+44;Maison;D;3047,0;6202;True;Loire-Atlantique
+44;Maison;E;2815,0;2968;True;Loire-Atlantique
+44;Maison;F;2622,0;1351;True;Loire-Atlantique
+44;Maison;G;2537,0;660;True;Loire-Atlantique
+49;Appartement;A;;7;False;Maine-et-Loire
+49;Appartement;B;;61;False;Maine-et-Loire
+49;Appartement;C;3171,0;965;True;Maine-et-Loire
+49;Appartement;D;2857,0;975;True;Maine-et-Loire
+49;Appartement;E;2730,0;433;True;Maine-et-Loire
+49;Appartement;F;2642,0;105;True;Maine-et-Loire
+49;Appartement;G;;39;False;Maine-et-Loire
+49;Maison;A;2527,0;493;True;Maine-et-Loire
+49;Maison;B;2294,0;558;True;Maine-et-Loire
+49;Maison;C;2314,0;2970;True;Maine-et-Loire
+49;Maison;D;2125,0;3556;True;Maine-et-Loire
+49;Maison;E;1838,0;1915;True;Maine-et-Loire
+49;Maison;F;1599,0;876;True;Maine-et-Loire
+49;Maison;G;1513,0;414;True;Maine-et-Loire
+53;Appartement;A;;2;False;Mayenne
+53;Appartement;B;;21;False;Mayenne
+53;Appartement;C;2132,0;239;True;Mayenne
+53;Appartement;D;1915,0;242;True;Mayenne
+53;Appartement;E;;94;False;Mayenne
+53;Appartement;F;;26;False;Mayenne
+53;Appartement;G;;4;False;Mayenne
+53;Maison;A;2131,0;150;True;Mayenne
+53;Maison;B;1798,0;224;True;Mayenne
+53;Maison;C;1818,0;1319;True;Mayenne
+53;Maison;D;1582,0;1802;True;Mayenne
+53;Maison;E;1351,0;1135;True;Mayenne
+53;Maison;F;1115,0;588;True;Mayenne
+53;Maison;G;986,0;260;True;Mayenne
+72;Appartement;A;;3;False;Sarthe
+72;Appartement;B;;26;False;Sarthe
+72;Appartement;C;2055,0;466;True;Sarthe
+72;Appartement;D;1846,0;540;True;Sarthe
+72;Appartement;E;1686,0;241;True;Sarthe
+72;Appartement;F;;44;False;Sarthe
+72;Appartement;G;;14;False;Sarthe
+72;Maison;A;2127,0;168;True;Sarthe
+72;Maison;B;1892,0;317;True;Sarthe
+72;Maison;C;1896,0;2230;True;Sarthe
+72;Maison;D;1739,0;3166;True;Sarthe
+72;Maison;E;1478,0;2011;True;Sarthe
+72;Maison;F;1242,0;831;True;Sarthe
+72;Maison;G;1083,0;386;True;Sarthe
+85;Appartement;A;;8;False;Vendée
+85;Appartement;B;;19;False;Vendée
+85;Appartement;C;3661,0;600;True;Vendée
+85;Appartement;D;3435,0;611;True;Vendée
+85;Appartement;E;3568,0;300;True;Vendée
+85;Appartement;F;;94;False;Vendée
+85;Appartement;G;;50;False;Vendée
+85;Maison;A;2902,0;880;True;Vendée
+85;Maison;B;2579,0;890;True;Vendée
+85;Maison;C;2462,0;4012;True;Vendée
+85;Maison;D;2400,0;5429;True;Vendée
+85;Maison;E;2225,0;2823;True;Vendée
+85;Maison;F;2024,0;1399;True;Vendée
+85;Maison;G;2071,0;623;True;Vendée
+Total;Appartement;A;;49;False;Pays de la Loire
+Total;Appartement;B;3524,0;427;True;Pays de la Loire
+Total;Appartement;C;3478,0;6089;True;Pays de la Loire
+Total;Appartement;D;3127,0;5285;True;Pays de la Loire
+Total;Appartement;E;3082,0;2308;True;Pays de la Loire
+Total;Appartement;F;3087,0;610;True;Pays de la Loire
+Total;Appartement;G;3365,0;293;True;Pays de la Loire
+Total;Maison;A;2869,0;2853;True;Pays de la Loire
+Total;Maison;B;2526,0;2994;True;Pays de la Loire
+Total;Maison;C;2476,0;16453;True;Pays de la Loire
+Total;Maison;D;2288,0;20155;True;Pays de la Loire
+Total;Maison;E;1975,0;10852;True;Pays de la Loire
+Total;Maison;F;1765,0;5045;True;Pays de la Loire
+Total;Maison;G;1667,0;2343;True;Pays de la Loire

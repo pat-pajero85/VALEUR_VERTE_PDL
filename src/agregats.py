@@ -50,3 +50,20 @@ def par_epci(communes: pd.DataFrame, table_epci: pd.DataFrame) -> pd.DataFrame:
     e["part_g_pct"] = (100 * e.n_g / e.n_dpe.replace(0, np.nan)).round(1)
     e["affiche"] = e.n_dpe >= config.N_MIN_DPE_COMMUNE
     return e
+
+
+def prix_par_etiquette(jeu: pd.DataFrame) -> pd.DataFrame:
+    """Prix médian au m² OBSERVÉ des ventes rapprochées, par type de bien et étiquette,
+    pour chaque département et la région ("Total"). Ce n'est pas un prix à caractéristiques
+    égales : il mélange l'effet de l'étiquette avec ceux du lieu, de l'âge et de la taille.
+    Masqué (NaN) sous config.N_MIN_CLASSE ventes."""
+    region = jeu.assign(code_departement="Total")
+    tout = pd.concat([jeu, region], ignore_index=True)
+    p = (tout.groupby(["code_departement", "type_local", "etiquette"])
+             .agg(prix_m2_median=("prix_m2", "median"), n=("prix_m2", "size"))
+             .reset_index()
+             .rename(columns={"type_local": "type_bien"}))
+    p["prix_m2_median"] = p.prix_m2_median.round(0)
+    p["affiche"] = p.n >= config.N_MIN_CLASSE
+    p.loc[~p.affiche, "prix_m2_median"] = np.nan
+    return p[["code_departement", "type_bien", "etiquette", "prix_m2_median", "n", "affiche"]]
