@@ -101,8 +101,10 @@ Détails : [docs/01_demarrage.md](docs/01_demarrage.md) · tableau de bord :
 
 ```
 src/        collecte, nettoyage, rapprochement, modèle, agrégats, pipeline
-tests/      44 tests pytest sur données fictives (cas pièges du rapprochement)
+tests/      48 tests pytest sur données fictives (cas pièges du rapprochement)
 reports/    résultats agrégés : CSV Power BI, graphiques, tableau de bord, captures
+            (dont prix médians au m² par type, par année et par étiquette DPE,
+             masqués sous 100 ventes)
 docs/       guides de démarrage et Power BI
 ```
 

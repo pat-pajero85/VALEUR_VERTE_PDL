@@ -1,0 +1,61 @@
+﻿code_departement;type_bien;annee;prix_m2_median;n_ventes;affiche;nom_departement
+44;Appartement;2021;3628,0;4930;True;Loire-Atlantique
+44;Appartement;2022;3672,0;9507;True;Loire-Atlantique
+44;Appartement;2023;3553,0;7674;True;Loire-Atlantique
+44;Appartement;2024;3352,0;6643;True;Loire-Atlantique
+44;Appartement;2025;3309,0;7805;True;Loire-Atlantique
+44;Maison;2021;2977,0;8509;True;Loire-Atlantique
+44;Maison;2022;3152,0;14189;True;Loire-Atlantique
+44;Maison;2023;3062,0;11275;True;Loire-Atlantique
+44;Maison;2024;2925,0;10350;True;Loire-Atlantique
+44;Maison;2025;2871,0;11998;True;Loire-Atlantique
+49;Appartement;2021;2742,0;1697;True;Maine-et-Loire
+49;Appartement;2022;2832,0;3117;True;Maine-et-Loire
+49;Appartement;2023;2837,0;2215;True;Maine-et-Loire
+49;Appartement;2024;2786,0;2206;True;Maine-et-Loire
+49;Appartement;2025;2791,0;2508;True;Maine-et-Loire
+49;Maison;2021;1936,0;4968;True;Maine-et-Loire
+49;Maison;2022;2064,0;8474;True;Maine-et-Loire
+49;Maison;2023;2071,0;6826;True;Maine-et-Loire
+49;Maison;2024;2027,0;6497;True;Maine-et-Loire
+49;Maison;2025;2052,0;6964;True;Maine-et-Loire
+53;Appartement;2021;1798,0;295;True;Mayenne
+53;Appartement;2022;1877,0;598;True;Mayenne
+53;Appartement;2023;1889,0;519;True;Mayenne
+53;Appartement;2024;1903,0;436;True;Mayenne
+53;Appartement;2025;1963,0;559;True;Mayenne
+53;Maison;2021;1386,0;2560;True;Mayenne
+53;Maison;2022;1445,0;4214;True;Mayenne
+53;Maison;2023;1485,0;3518;True;Mayenne
+53;Maison;2024;1478,0;3263;True;Mayenne
+53;Maison;2025;1509,0;3645;True;Mayenne
+72;Appartement;2021;1707,0;883;True;Sarthe
+72;Appartement;2022;1797,0;1694;True;Sarthe
+72;Appartement;2023;1884,0;1320;True;Sarthe
+72;Appartement;2024;1844,0;1221;True;Sarthe
+72;Appartement;2025;1859,0;1429;True;Sarthe
+72;Maison;2021;1517,0;4286;True;Sarthe
+72;Maison;2022;1605,0;7357;True;Sarthe
+72;Maison;2023;1611,0;5871;True;Sarthe
+72;Maison;2024;1568,0;5327;True;Sarthe
+72;Maison;2025;1613,0;6045;True;Sarthe
+85;Appartement;2021;3020,0;1366;True;Vendée
+85;Appartement;2022;3271,0;2328;True;Vendée
+85;Appartement;2023;3375,0;1876;True;Vendée
+85;Appartement;2024;3322,0;1649;True;Vendée
+85;Appartement;2025;3319,0;1886;True;Vendée
+85;Maison;2021;2231,0;6472;True;Vendée
+85;Maison;2022;2391,0;10978;True;Vendée
+85;Maison;2023;2424,0;8705;True;Vendée
+85;Maison;2024;2364,0;8411;True;Vendée
+85;Maison;2025;2353,0;9390;True;Vendée
+Total;Appartement;2021;3134,0;9171;True;Pays de la Loire
+Total;Appartement;2022;3229,0;17244;True;Pays de la Loire
+Total;Appartement;2023;3192,0;13604;True;Pays de la Loire
+Total;Appartement;2024;3041,0;12155;True;Pays de la Loire
+Total;Appartement;2025;3026,0;14187;True;Pays de la Loire
+Total;Maison;2021;2104,0;26795;True;Pays de la Loire
+Total;Maison;2022;2235,0;45212;True;Pays de la Loire
+Total;Maison;2023;2237,0;36195;True;Pays de la Loire
+Total;Maison;2024;2174,0;33848;True;Pays de la Loire
+Total;Maison;2025;2195,0;38042;True;Pays de la Loire

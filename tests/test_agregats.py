@@ -2,7 +2,7 @@ import math
 
 import pandas as pd
 
-from src.agregats import correlation_naive, par_commune, par_epci, prix_par_etiquette
+from src.agregats import correlation_naive, par_commune, par_epci, prix_par_etiquette, prix_par_type, prix_par_annee
 from src.collecte_dvf import filtrer_ventes
 from src.nettoyage_dpe import dpe_valides_a, normaliser_dpe
 
@@ -66,3 +66,34 @@ def test_prix_par_etiquette():
     assert a53.prix_m2_median == 2100.0 and a53.affiche
     g53 = p[(p.code_departement == "53") & (p.etiquette == "G")].iloc[0]
     assert not g53.affiche and math.isnan(g53.prix_m2_median)     # moins de 100 ventes : masqué
+
+
+
+def _ventes():
+    return pd.DataFrame({
+        "code_departement": ["72"] * 120 + ["44"] * 40,
+        "type_local": ["Maison"] * 100 + ["Appartement"] * 20 + ["Maison"] * 40,
+        "prix_m2": [1500.4] * 50 + [1700.0] * 50 + [2500.0] * 20 + [3000.0] * 40,
+        "surface_reelle_bati": [100.0] * 100 + [50.0] * 20 + [120.0] * 40,
+        "date_mutation": ["2022-03-01"] * 60 + ["2023-05-01"] * 60 + ["2023-06-01"] * 40,
+    })
+
+
+def test_prix_par_type():
+    p = prix_par_type(_ventes())
+    assert list(p.columns) == ["code_departement", "type_bien", "prix_m2_median", "surface_mediane", "n_ventes", "affiche"]
+    m72 = p[(p.code_departement == "72") & (p.type_bien == "Maison")].iloc[0]
+    assert m72.prix_m2_median == 1600 and m72.surface_mediane == 100 and m72.n_ventes == 100 and m72.affiche
+    a72 = p[(p.code_departement == "72") & (p.type_bien == "Appartement")].iloc[0]
+    assert not a72.affiche and math.isnan(a72.prix_m2_median)          # moins de 100 ventes
+    assert p[(p.code_departement == "Total") & (p.type_bien == "Maison")].iloc[0].n_ventes == 140
+
+
+def test_prix_par_annee():
+    seul = prix_par_annee(_ventes())
+    assert math.isnan(seul[(seul.code_departement == "Total") & (seul.annee == 2022)].prix_m2_median.iloc[0])  # 60 ventes : masqué
+    p = prix_par_annee(pd.concat([_ventes(), _ventes()], ignore_index=True))
+    assert list(p.columns) == ["code_departement", "type_bien", "annee", "prix_m2_median", "n_ventes", "affiche"]
+    tot = p[(p.code_departement == "Total") & (p.type_bien == "Maison")].set_index("annee")
+    assert tot.loc[2022, "n_ventes"] == 120 and tot.loc[2023, "n_ventes"] == 160
+    assert tot.loc[2022, "prix_m2_median"] == 1500           # arrondi à l'euro

@@ -6,7 +6,7 @@ import pytest
 from src import pipeline
 from src.collecte_dvf import filtrer_ventes
 
-ATTENDUS = ["prix_etiquette", "valeur_verte", "valeur_verte_departement", "rapprochement",
+ATTENDUS = ["prix_etiquette", "prix_type", "prix_annee", "valeur_verte", "valeur_verte_departement", "rapprochement",
             "bilan_selection", "communes", "epci", "indicateurs", "departements"]
 INTERDITES = {"id_mutation", "adresse_nom_voie", "valeur_fonciere", "numero_dpe",
               "adresse_numero", "cle_adresse", "latitude", "longitude", "id_parcelle"}

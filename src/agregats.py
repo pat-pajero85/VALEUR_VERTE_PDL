@@ -67,3 +67,34 @@ def prix_par_etiquette(jeu: pd.DataFrame) -> pd.DataFrame:
     p["affiche"] = p.n >= config.N_MIN_CLASSE
     p.loc[~p.affiche, "prix_m2_median"] = np.nan
     return p[["code_departement", "type_bien", "etiquette", "prix_m2_median", "n", "affiche"]]
+
+
+def _avec_region(ventes: pd.DataFrame) -> pd.DataFrame:
+    return pd.concat([ventes, ventes.assign(code_departement="Total")], ignore_index=True)
+
+
+def prix_par_type(ventes: pd.DataFrame) -> pd.DataFrame:
+    """Prix médian au m² et surface médiane de TOUTES les ventes, par département (et région
+    "Total") et type de bien. Masqué sous config.N_MIN_CLASSE ventes."""
+    p = (_avec_region(ventes).groupby(["code_departement", "type_local"])
+            .agg(prix_m2_median=("prix_m2", "median"),
+                 surface_mediane=("surface_reelle_bati", "median"),
+                 n_ventes=("prix_m2", "size"))
+            .reset_index().rename(columns={"type_local": "type_bien"}))
+    p[["prix_m2_median", "surface_mediane"]] = p[["prix_m2_median", "surface_mediane"]].round(0)
+    p["affiche"] = p.n_ventes >= config.N_MIN_CLASSE
+    p.loc[~p.affiche, ["prix_m2_median", "surface_mediane"]] = np.nan
+    return p[["code_departement", "type_bien", "prix_m2_median", "surface_mediane", "n_ventes", "affiche"]]
+
+
+def prix_par_annee(ventes: pd.DataFrame) -> pd.DataFrame:
+    """Prix médian au m² de toutes les ventes par département (et région), type de bien et année
+    de vente. Masqué sous config.N_MIN_CLASSE ventes."""
+    v = _avec_region(ventes).assign(annee=pd.to_datetime(ventes.date_mutation.tolist() * 2).year)
+    p = (v.groupby(["code_departement", "type_local", "annee"])
+          .agg(prix_m2_median=("prix_m2", "median"), n_ventes=("prix_m2", "size"))
+          .reset_index().rename(columns={"type_local": "type_bien"}))
+    p["prix_m2_median"] = p.prix_m2_median.round(0)
+    p["affiche"] = p.n_ventes >= config.N_MIN_CLASSE
+    p.loc[~p.affiche, "prix_m2_median"] = np.nan
+    return p[["code_departement", "type_bien", "annee", "prix_m2_median", "n_ventes", "affiche"]]

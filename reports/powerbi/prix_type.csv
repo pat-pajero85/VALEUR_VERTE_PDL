@@ -1,0 +1,13 @@
+﻿code_departement;type_bien;prix_m2_median;surface_mediane;n_ventes;affiche;nom_departement
+44;Appartement;3500,0;54,0;36559;True;Loire-Atlantique
+44;Maison;3000,0;94,0;56321;True;Loire-Atlantique
+49;Appartement;2807,0;58,0;11743;True;Maine-et-Loire
+49;Maison;2039,0;96,0;33729;True;Maine-et-Loire
+53;Appartement;1889,0;59,0;2407;True;Mayenne
+53;Maison;1462,0;90,0;17200;True;Mayenne
+72;Appartement;1815,0;56,0;6547;True;Sarthe
+72;Maison;1587,0;90,0;28886;True;Sarthe
+85;Appartement;3268,0;44,0;9105;True;Vendée
+85;Maison;2360,0;90,0;43956;True;Vendée
+Total;Appartement;3125,0;53,0;66361;True;Pays de la Loire
+Total;Maison;2195,0;92,0;180092;True;Pays de la Loire
